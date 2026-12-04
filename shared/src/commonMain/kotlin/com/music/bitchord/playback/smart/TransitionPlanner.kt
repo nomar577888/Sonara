@@ -71,17 +71,17 @@ data class TransitionTrackInfo(
  * automatic-DJ literature reports for stable dance material, and less for
  * dense pop.
  */
-private const val AUTO_TRANSITION_MAX_BEATS = 16.0
+private const val AUTO_TRANSITION_MAX_BEATS = 32.0
 private const val AUTO_MIN_SECONDS = 4.0
-private const val AUTO_FAST_TRACK_MIN_SECONDS = 6.0
-private const val AUTO_TRANSITION_MAX_SECONDS = 12.0
-private const val AUTO_FALLBACK_SECONDS = 8.0
+private const val AUTO_FAST_TRACK_MIN_SECONDS = 8.0
+private const val AUTO_TRANSITION_MAX_SECONDS = 32.0
+private const val AUTO_FALLBACK_SECONDS = 12.0
 
 /**
  * The Automix window: a mix lives entirely within the last 30 s of the outgoing track and the first
  * 30 s of the incoming one. See [clampToMixWindow].
  */
-private const val MIX_WINDOW_SECONDS = 30.0
+private const val MIX_WINDOW_SECONDS = 45.0
 
 /** Below this a track would spend too much of itself transitioning to be worth planning. */
 private const val MIN_SMART_DURATION_SECONDS = 45.0
@@ -656,11 +656,11 @@ private fun phraseBarPlan(
 // in seconds makes a faster track get a longer mix, which is backwards. Four
 // bars is the ceiling and one bar the floor, the latter for tracks whose
 // intro cannot cover more.
-private const val MIN_FADE_BEATS = 4
-private const val MAX_FADE_BEATS = 16
+private const val MIN_FADE_BEATS = 8.0
+private const val MAX_FADE_BEATS = 32.0
 
 // A ceiling on the whole overlap regardless of how long the incoming intro is.
-private const val MAX_OVERLAP_SECONDS = 16.0
+private const val MAX_OVERLAP_SECONDS = 32.0
 
 /**
  * Moving both decks by the same musical amount preserves the beat grid and
@@ -691,7 +691,7 @@ private const val MAX_BASS_SWAP_FRACTION = 0.85
 private const val MIN_BASS_STRUCTURE_SCORE = 0.25
 
 /** Capped in absolute seconds too, so a long overlap does not scale the hold up with it. */
-private const val BASS_SWAP_MAX_SECONDS = 6.0
+private const val BASS_SWAP_MAX_SECONDS = 12.0
 
 /**
  * How far the outgoing track's low-pass sweep travels by the end of the
