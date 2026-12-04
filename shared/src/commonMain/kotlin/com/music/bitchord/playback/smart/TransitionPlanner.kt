@@ -656,8 +656,8 @@ private fun phraseBarPlan(
 // in seconds makes a faster track get a longer mix, which is backwards. Four
 // bars is the ceiling and one bar the floor, the latter for tracks whose
 // intro cannot cover more.
-private const val MIN_FADE_BEATS = 8.0
-private const val MAX_FADE_BEATS = 32.0
+private const val MIN_FADE_BEATS = 8
+private const val MAX_FADE_BEATS = 32
 
 // A ceiling on the whole overlap regardless of how long the incoming intro is.
 private const val MAX_OVERLAP_SECONDS = 32.0
