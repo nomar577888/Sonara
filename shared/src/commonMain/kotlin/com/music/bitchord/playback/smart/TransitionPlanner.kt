@@ -72,16 +72,16 @@ data class TransitionTrackInfo(
  * dense pop.
  */
 private const val AUTO_TRANSITION_MAX_BEATS = 32.0
-private const val AUTO_MIN_SECONDS = 4.0
-private const val AUTO_FAST_TRACK_MIN_SECONDS = 8.0
+private const val AUTO_MIN_SECONDS = 12.0
+private const val AUTO_FAST_TRACK_MIN_SECONDS = 14.0
 private const val AUTO_TRANSITION_MAX_SECONDS = 32.0
-private const val AUTO_FALLBACK_SECONDS = 12.0
+private const val AUTO_FALLBACK_SECONDS = 16.0
 
 /**
  * The Automix window: a mix lives entirely within the last 30 s of the outgoing track and the first
  * 30 s of the incoming one. See [clampToMixWindow].
  */
-private const val MIX_WINDOW_SECONDS = 45.0
+private const val MIX_WINDOW_SECONDS = 50.0
 
 /** Below this a track would spend too much of itself transitioning to be worth planning. */
 private const val MIN_SMART_DURATION_SECONDS = 45.0
@@ -656,7 +656,7 @@ private fun phraseBarPlan(
 // in seconds makes a faster track get a longer mix, which is backwards. Four
 // bars is the ceiling and one bar the floor, the latter for tracks whose
 // intro cannot cover more.
-private const val MIN_FADE_BEATS = 8
+private const val MIN_FADE_BEATS = 32
 private const val MAX_FADE_BEATS = 32
 
 // A ceiling on the whole overlap regardless of how long the incoming intro is.
@@ -701,7 +701,7 @@ private const val BASS_SWAP_MAX_SECONDS = 12.0
 const val FILTER_SWEEP = 1.0
 
 /** The outgoing track must have this much audio before the overlap and the incoming this much after it. */
-private const val MIN_CLEARANCE_SECONDS = 5.0
+private const val MIN_CLEARANCE_SECONDS = 2.0
 
 private fun averageEnergy(curve: List<EnergySample>, from: Double, until: Double): Double? {
     if (until <= from) return null

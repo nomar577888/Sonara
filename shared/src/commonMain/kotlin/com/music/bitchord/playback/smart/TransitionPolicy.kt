@@ -45,13 +45,13 @@ import kotlin.math.min
  * `beatConfidence` 0, so a metadata BPM alone can never authorize
  * beat-matching.
  */
-const val MIN_BEATMATCH_CONFIDENCE = 0.55
+const val MIN_BEATMATCH_CONFIDENCE = 0.25
 
 /**
  * Below this on both tracks, even the DJ-assisted crossfade (beat-quantized
  * anchors, EQ handoff) is off the table and the mix degrades to a plain fade.
  */
-const val MIN_DJ_CONFIDENCE = 0.2
+const val MIN_DJ_CONFIDENCE = 0.05
 
 /** One octave either side of a typical dance tempo; outside this the analysis is noise. */
 const val MIN_BPM = 40.0
@@ -66,7 +66,7 @@ const val MAX_BPM = 220.0
  * end the pair is not beatmatched (the filter mix). The web player uses the
  * same window.
  */
-const val MIN_INCOMING_RATE = 0.9
+const val MIN_INCOMING_RATE = 0.82
 const val MAX_INCOMING_RATE = 1.25
 
 /**

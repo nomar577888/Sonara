@@ -51,10 +51,10 @@ object LoopMix {
     private val LOOP_LENGTHS = intArrayOf(4, 2, 1)
 
     /** Bars the incoming loop takes to come in at the outgoing tempo. */
-    const val ENTER_BARS = 4
+    const val ENTER_BARS = 8
 
     /** Bars the outgoing loop takes to drain away once the tempo has arrived. */
-    const val EXIT_BARS = 2
+    const val EXIT_BARS = 4
 
     /** Bars after the incoming loop lets go before its own player takes over. */
     const val SETTLE_BARS = 2
@@ -100,9 +100,9 @@ object LoopMix {
 
     /** Element <-> deck handovers: identical audio crossed this quickly is heard as one. */
     const val HANDOVER_SEC = 0.025
-    const val BASS_CUT_DB = -18.0
+    const val BASS_CUT_DB = -28.0
     const val HIGH_PASS_FROM_HZ = 20.0
-    const val HIGH_PASS_TO_HZ = 1500.0
+    const val HIGH_PASS_TO_HZ = 2200.0
 
     /** What said a loop is instrumental: the lyrics, the vocal mask, or the lyrics with the mask past an open line. */
     enum class Check { LYRICS, MASK, LYRICS_AND_MASK }
